@@ -65,6 +65,7 @@ class BoldPathFinder(PathFinder):
 class AgentController:
 
     def __init__(self) -> None:
+        self.level_key = None
         self.graph = None   
         self.careful = None
         self.bold = None
@@ -103,8 +104,12 @@ class AgentController:
         return distance
 
     def choose_action(self, state, agent_id: str) -> WorldAction:
-        if self.graph is None:
+        # A controller is normally fresh for each run, but rebuilding here also
+        # keeps its cached graph correct if an instance is reused for a new map.
+        level_key = (state.level_id, state.seed, state.terrain.terrain_rows)
+        if self.level_key != level_key:
             self.make_graph(state)
+            self.level_key = level_key
 
         here = state.agent_position
         exit_cell = state.exit_position

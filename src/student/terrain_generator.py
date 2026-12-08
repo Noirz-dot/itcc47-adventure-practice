@@ -137,9 +137,9 @@ class BranchingTree(GrowingShape):
         return touching == 1 
 
     def is_good(self, cells):
-        if len(cells) < 4:
-            return True
-        return self.has_branch(cells)
+        # A degree-three junction needs one centre tile and three neighbours.
+        # Returning a smaller path would violate the BRANCHING_TREE topology.
+        return len(cells) >= 4 and self.has_branch(cells)
 
     def has_branch(self, cells):
         floor = set(cells)
